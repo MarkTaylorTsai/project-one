@@ -1,9 +1,37 @@
-<html>
-<body>
-<h1>Hello I miss you</h1>
-<form method='POST'> {% csrf_token %}
-    {{ form.as_p }}
-    <input type='submit' value='save' />
-</form>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+{% if user.is_authenticated %}
+  <h1>Welcome back, {{ user.first_name|default:user.get_username }}</h1>
+
+  <h2>People <small class="muted">({{ people_count }})</small></h2>
+  {% if recent_people %}
+    <ul>
+      {% for person in recent_people %}
+        <li><a href="{{ person.get_absolute_url }}">{{ person.name }}</a> <span class="muted">{{ person.email }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No one added yet.</p>
+  {% endif %}
+  <p><a class="button" href="{% url 'people:create' %}">Add a person</a> <a href="{% url 'people:list' %}">See everyone</a></p>
+
+  <h2>Open quests <small class="muted">({{ open_quest_count }} open, {{ done_quest_count }} done)</small></h2>
+  {% if open_quests %}
+    <ul>
+      {% for quest in open_quests %}
+        <li>
+          {{ quest.title }} <span class="muted">· {{ quest.category }}{% if quest.due_date %} · due {{ quest.due_date }}{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No open quests.</p>
+  {% endif %}
+  <p class="muted">Manage quests in the admin or through the GraphQL API at <code>/graphql/</code>.</p>
+{% else %}
+  <h1>Area Book Planner</h1>
+  <p>Keep track of the people in your area and plan your quests.</p>
+  <p><a class="button" href="{% url 'login' %}">Log in</a></p>
+{% endif %}
+{% endblock %}

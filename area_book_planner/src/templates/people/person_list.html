@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}People · Area Book Planner{% endblock %}
+
+{% block content %}
+<h1>People</h1>
+<form method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search name, e-mail or notes" aria-label="Search">
+  <button type="submit">Search</button>
+  {% if query %}<a href="{% url 'people:list' %}">Clear</a>{% endif %}
+</form>
+<p><a class="button" href="{% url 'people:create' %}">Add a person</a></p>
+
+{% if person_list %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Gender</th><th>Age</th><th>E-mail</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for person in person_list %}
+        <tr>
+          <td>{{ person.name }}</td>
+          <td>{{ person.get_gender_display|default:"–" }}</td>
+          <td>{{ person.age }}</td>
+          <td>{{ person.email }}</td>
+          <td>
+            <a href="{% url 'people:edit' person.pk %}">Edit</a>
+            · <a href="{% url 'people:delete' person.pk %}">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if is_paginated %}
+    <p>
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">← Previous</a>{% endif %}
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">Next →</a>{% endif %}
+    </p>
+  {% endif %}
+{% else %}
+  <p class="muted">{% if query %}No one matches “{{ query }}”.{% else %}No one added yet.{% endif %}</p>
+{% endif %}
+{% endblock %}
