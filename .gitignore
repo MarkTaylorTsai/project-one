@@ -24,3 +24,5 @@ db.sqlite3-journal
 .coverage
 htmlcov/
 .DS_Store
+.ruff_cache/
+coverage.xml

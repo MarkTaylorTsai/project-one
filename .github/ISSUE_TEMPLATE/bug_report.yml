@@ -1,0 +1,22 @@
+name: Bug report
+description: Something in the web app, GraphQL API or Docker setup does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Steps to reproduce, and the error or traceback. Remove secrets and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How you run it
+      options: [Local (SQLite), Docker Compose (PostgreSQL), Dev container, Other]
