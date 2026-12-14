@@ -1,4 +1,8 @@
+from django.db import connection
+from django.http import JsonResponse
 from django.shortcuts import render
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 
 from people.models import Person
 from quest.models import Quest
@@ -16,3 +20,15 @@ def home_view(request):
             "open_quests": open_quests[:10],
         }
     return render(request, "home.html", context)
+
+
+@never_cache
+@require_GET
+def health_view(request):
+    """Liveness and database check for Docker and load balancers."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+    except Exception:
+        return JsonResponse({"status": "error", "database": "unavailable"}, status=503)
+    return JsonResponse({"status": "ok"})
