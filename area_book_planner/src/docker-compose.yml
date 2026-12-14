@@ -1,23 +1,28 @@
-version: '3.8'
-
+# Usage: cp .env.example .env  (fill it in), then `docker compose up --build`.
 services:
   db:
-    container_name: abp_postgres
-    image: postgres
-    environment:
-      POSTGRES_DB: abp_db
-      POSTGRES_USER: marktsai
-      POSTGRES_PASSWORD: Aabb115599!
+    image: postgres:16
+    env_file: .env
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
 
   web:
     build: .
-    volumes: []
+    env_file: .env
+    environment:
+      DB_HOST: db
     ports:
       - "8004:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:

@@ -1,38 +1,32 @@
-"""
-URL configuration for area_book_planner project.
+"""URL configuration for area_book_planner."""
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-
-from django.contrib import admin
-from django.urls import path, include
-from area_book_planner.schema import schema
-from graphene_django.views import GraphQLView
 from django.conf import settings
-from django.conf.urls.static import static
-from area_book_planner.views import home_views
-from people.views import user_form_view
+from django.contrib import admin
+from django.contrib.auth import views as auth_views
+from django.urls import include, path
+from django.views.generic import RedirectView
+from graphene_django.views import GraphQLView
+
+from area_book_planner.views import health_view, home_view
 
 urlpatterns = [
-    path('', home_views, name='home'),
-    path('create', user_form_view),
-    path('admin/', admin.site.urls),
-    path('graphql/', GraphQLView.as_view(graphiql=True, schema=schema)),
-]+ static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    path("", home_view, name="home"),
+    path("healthz", health_view, name="health"),
+    path("people/", include("people.urls")),
+    # Old address of the "add person" form.
+    path("create", RedirectView.as_view(pattern_name="people:create", permanent=True)),
+    path("accounts/login/", auth_views.LoginView.as_view(), name="login"),
+    path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("admin/", admin.site.urls),
+    # The GraphiQL explorer is only shown in debug mode. CSRF stays enabled:
+    # API clients must send the csrftoken cookie value in the X-CSRFToken header.
+    path("graphql/", GraphQLView.as_view(graphiql=settings.DEBUG)),
+]
 
 if settings.DEBUG:
-    import debug_toolbar
-    urlpatterns = [
-        path('__debug__/', include(debug_toolbar.urls)),
-    ] + urlpatterns
+    from django.contrib.staticfiles.urls import staticfiles_urlpatterns
+
+    urlpatterns += staticfiles_urlpatterns()
+
+if getattr(settings, "USE_DEBUG_TOOLBAR", False):
+    urlpatterns = [path("__debug__/", include("debug_toolbar.urls")), *urlpatterns]

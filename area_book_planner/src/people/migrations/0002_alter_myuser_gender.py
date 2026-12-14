@@ -13,6 +13,9 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='myuser',
             name='gender',
-            field=models.CharField(default='Your gender'),
+            # max_length added later: a CharField without it only works on
+            # PostgreSQL, so this migration failed on SQLite. 0003 sets the
+            # final length on every database.
+            field=models.CharField(default='Your gender', max_length=255),
         ),
     ]

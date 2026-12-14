@@ -1,0 +1,29 @@
+// Dev container for VS Code / GitHub Codespaces.
+// See https://containers.dev/implementors/json_reference/
+{
+	"name": "Area Book Planner",
+	"build": {
+		// The Dockerfile is one level up from this .devcontainer folder.
+		"context": "..",
+		"dockerfile": "../Dockerfile"
+	},
+	// Start a shell instead of Gunicorn, and skip the migrate entrypoint.
+	"overrideCommand": true,
+	"runArgs": ["--entrypoint", ""],
+	"containerEnv": {
+		"DJANGO_DEBUG": "1"
+	},
+	"forwardPorts": [8000],
+	"postCreateCommand": "python manage.py migrate",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"editor.tabSize": 4
+			},
+			"extensions": [
+				"ms-python.python",
+				"batisteo.vscode-django"
+			]
+		}
+	}
+}

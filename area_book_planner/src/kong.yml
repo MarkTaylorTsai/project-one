@@ -2,7 +2,7 @@ _format_version: "1.1"
 
 services:
   - name: abp-service
-    url: http://abp:8000
+    url: http://web:8000
     routes:
       - name: abp-route
         paths:

@@ -1,0 +1,7 @@
+# Test and lint tools. Regenerate requirements-dev.txt with:
+#   pip-compile --strip-extras requirements-dev.in
+-c requirements.txt
+pytest
+pytest-cov
+pytest-django
+ruff

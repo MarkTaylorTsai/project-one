@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Area Book Planner{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+    header { background: #263238; padding: .75rem 1.5rem; display: flex; gap: 1.25rem; align-items: center; }
+    header a, header button { color: #eceff1; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+    header .spacer { flex: 1; }
+    main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #ddd; }
+    .messages { list-style: none; padding: 0; }
+    .messages li { background: #e8f5e9; padding: .5rem .75rem; margin-bottom: .5rem; }
+    .errorlist { color: #c62828; }
+    .muted { color: #777; }
+    .button { display: inline-block; padding: .35rem .8rem; background: #37474f; color: #fff; text-decoration: none; border: 0; cursor: pointer; }
+    .danger { background: #c62828; }
+    form p { margin: .6rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'home' %}"><strong>Area Book Planner</strong></a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'people:list' %}">People</a>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+      <span class="spacer"></span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+        <button type="submit">Log out ({{ user.get_username }})</button>
+      </form>
+    {% else %}
+      <span class="spacer"></span>
+      <a href="{% url 'login' %}">Log in</a>
+    {% endif %}
+  </header>
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,37 +1,9 @@
-aniso8601
-asgiref
-blinker
-cryptography
-distro
-Django
+# Runtime dependencies. Regenerate the pinned requirements.txt with:
+#   pip-compile --strip-extras requirements.in
+Django>=5.2,<5.3          # 5.2 is the current LTS release
 django-filter
-django-graphql-jwt
-graphene
 graphene-django
-graphql-core
-graphql-relay
-httplib2
-importlib-metadata
-jeepney
-keyring
-launchpadlib
-lazr.restfulclient
-lazr.uri
-more-itertools
-netifaces
-oauthlib
-promise
-psycopg2
-PyJWT
-pyparsing
-Rx
-SecretStorage
-singledispatch
-six
-sqlparse
-text-unidecode
-typing-extensions
-tzdata
-uWSGI
-wadllib
-zipp
+gunicorn
+psycopg[binary]
+whitenoise
+tzdata                    # time zone data for TIME_ZONE in slim containers

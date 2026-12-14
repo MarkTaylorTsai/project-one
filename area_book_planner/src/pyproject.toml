@@ -1,0 +1,39 @@
+# Tool settings for Area Book Planner. Dependencies are pinned in
+# requirements.txt / requirements-dev.txt (compiled with pip-tools).
+
+[project]
+name = "area-book-planner"
+version = "1.0.0"
+description = "Django + GraphQL app for keeping an area book of people and planning quests."
+requires-python = ">=3.12"
+readme = "../../README.md"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "area_book_planner.settings_test"
+python_files = ["tests.py", "test_*.py"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "DJ", "RUF"]
+# Django Meta options and admin attributes are class-level lists by design.
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"area_book_planner/settings_test.py" = ["E402", "F403", "F405"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["area_book_planner", "people", "quest", "users"]
+
+[tool.coverage.run]
+source = ["."]
+branch = true
+omit = ["*/migrations/*", "*/tests/*", "*/tests.py", "manage.py", "gunicorn.conf.py", "healthcheck.py", "*/asgi.py", "*/wsgi.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
