@@ -17,9 +17,7 @@ class PersonListView(LoginRequiredMixin, ListView):
         queryset = super().get_queryset()
         query = self.request.GET.get("q", "").strip()
         if query:
-            queryset = queryset.filter(
-                Q(name__icontains=query) | Q(email__icontains=query) | Q(notes__icontains=query)
-            )
+            queryset = queryset.filter(Q(name__icontains=query) | Q(email__icontains=query) | Q(notes__icontains=query))
         return queryset
 
     def get_context_data(self, **kwargs):

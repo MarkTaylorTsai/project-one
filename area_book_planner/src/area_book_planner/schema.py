@@ -1,7 +1,7 @@
 import graphene
 
-import quest.queries
 import quest.mutations
+import quest.queries
 
 
 class Query(quest.queries.Query, graphene.ObjectType):
