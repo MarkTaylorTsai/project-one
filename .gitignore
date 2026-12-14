@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+venv_*/
+area_book_planner/venv_abp/
+
+# Django
+area_book_planner/src/staticfiles/
+area_book_planner/src/media/
+*.sqlite3
+db.sqlite3-journal
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Tools
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
