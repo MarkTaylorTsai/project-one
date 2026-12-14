@@ -7,7 +7,7 @@
 		"context": "..",
 		"dockerfile": "../Dockerfile"
 	},
-	// Start a shell instead of uWSGI, and skip the migrate entrypoint.
+	// Start a shell instead of Gunicorn, and skip the migrate entrypoint.
 	"overrideCommand": true,
 	"runArgs": ["--entrypoint", ""],
 	"containerEnv": {

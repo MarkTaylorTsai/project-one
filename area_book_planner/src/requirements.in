@@ -1,7 +1,9 @@
-# Direct dependencies. Regenerate the pinned file with:
-#   pip-compile requirements.in
-Django
+# Runtime dependencies. Regenerate the pinned requirements.txt with:
+#   pip-compile --strip-extras requirements.in
+Django>=5.2,<5.3          # 5.2 is the current LTS release
 django-filter
 graphene-django
-psycopg2
-uWSGI
+gunicorn
+psycopg[binary]
+whitenoise
+tzdata                    # time zone data for TIME_ZONE in slim containers

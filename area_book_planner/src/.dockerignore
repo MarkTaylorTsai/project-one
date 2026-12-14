@@ -3,6 +3,13 @@
 !.env.example
 **/__pycache__
 **/*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
 db.sqlite3
 staticfiles/
 .devcontainer/
+requirements-dev.in
+requirements-dev.txt
