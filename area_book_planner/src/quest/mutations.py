@@ -1,14 +1,16 @@
 """GraphQL mutations for categories and quests.
 
 IDs may be given either as the relay global IDs returned by the queries
-(e.g. "UXVlc3RUeXBlOjE=") or as plain database IDs ("1"). All mutations
-require a logged-in user.
+(e.g. "UXVlc3RUeXBlOjE=") or as plain database IDs ("1"). All mutations,
+like all queries, require a logged-in user.
 """
+
 import graphene
 from graphql import GraphQLError
 from graphql_relay import from_global_id
 
 from quest.models import Category, Quest
+from quest.permissions import require_login
 from quest.types import CategoryType, QuestType
 
 
@@ -31,11 +33,6 @@ def get_or_error(model, value, type_name):
         return model.objects.get(pk=to_pk(value, type_name))
     except model.DoesNotExist:
         raise GraphQLError(f"{model.__name__} not found: {value}") from None
-
-
-def require_login(info):
-    if not info.context.user.is_authenticated:
-        raise GraphQLError("You must be logged in.")
 
 
 def clean_title(title):
